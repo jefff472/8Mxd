@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Tami 🤍</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #fff;
+      overflow: hidden;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      z-index: 10;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      color: #ffb6c1;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+    p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #e0e0e0;
+      margin-bottom: 20px;
+    }
+    .btn {
+      background: transparent;
+      border: 1px solid #ffb6c1;
+      color: #ffb6c1;
+      padding: 12px 24px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+    .btn:hover {
+      background: #ffb6c1;
+      color: #1a1a2e;
+    }
+    .hidden-message {
+      display: none;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.95rem;
+      font-style: italic;
+      line-height: 1.6;
+      color: #fff;
+      animation: fadeIn 1.2s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Partículas de luz de fondo */
+    .particle {
+      position: absolute;
+      background: rgba(255, 182, 193, 0.4);
+      border-radius: 50%;
+      animation: float 8s infinite linear;
+      pointer-events: none;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Para la mujer que admiro</h1>
+    <p>
+      Tami, hoy solo quería recordarte lo increíble que eres. Admiro tu fuerza, tu luz y esa forma tan tuya de hacer que mi mundo sea un lugar mejor.
+    </p>
+    <p>
+      Quiero que sepas que estoy aquí para aplaudir tus logros y para sostenerte cuando el mundo pese. Siempre seré tu lugar seguro.
+    </p>
+    <button class="btn" id="revealBtn">Toca aquí si alguna vez te faltan fuerzas</button>
+    
+    <div class="hidden-message" id="message">
+      "Te amo tanto como es natural respirar. Desde que llegaste, todo lo gris aprendió tu nombre y esos ojos ámbar son mi refugio favorito. Eres mi fuerza, y yo siempre seré la tuya." 🤍
+    </div>
+  </div>
+
+  <script>
+    // Mostrar el mensaje oculto
+    document.getElementById('revealBtn').addEventListener('click', function() {
+      this.style.display = 'none';
+      document.getElementById('message').style.display = 'block';
+    });
+
+    // Crear partículas flotantes para darle un efecto mágico de noche
+    for(let i = 0; i < 20; i++) {
+      let p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.width = Math.random() * 5 + 2 + 'px';
+      p.style.height = p.style.width;
+      p.style.animationDuration = Math.random() * 6 + 6 + 's';
+      p.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(p);
+    }
+  </script>
+</body>
+</html>
